@@ -1,0 +1,114 @@
+id: E000021
+title: Deterministic compaction of memory files, token cost vs protected-element retention
+slug: memory-file-compaction
+status: concluded
+derived_from: null
+techniques:
+- rule-based text compaction
+- prompt compression
+- tokenizer-based cost measurement
+references:
+- title: Jiang et al. LLMLingua - Compressing Prompts for Accelerated Inference (arXiv:2310.05736)
+  url: https://arxiv.org/abs/2310.05736
+  reason: model-based prompt compression
+- title: LLMLingua-2 (arXiv:2403.12968)
+  url: https://arxiv.org/abs/2403.12968
+  reason: faithful token-classification compression
+- title: LLMLingua latency study (arXiv:2604.02985)
+  url: https://arxiv.org/abs/2604.02985
+  reason: end-to-end latency effect
+pros:
+- 'Rule-based compaction up to L3 is safe: 0 protected-element losses in 22 documents'
+- Cheap, deterministic, CPU only
+cons:
+- Only about 4% token saving on already terse documents
+- No behavioural test with a model
+- Proxy tokenizers, one corpus
+potential_benefits: A safe baseline and ceiling for compacting memory files before any model-based compression
+fields:
+- LLM tooling
+- prompt engineering
+conclusion: Rule-based compaction cuts a median 3.9% of tokens from 22 project documents with no loss of the protected elements
+  we defined (code, numbers, negations), measured without running a model; random word dropping at the same budget breaks
+  most documents
+concluded_on: '2026-12-21'
+hypothesis:
+  h1: Rule-based compaction levels L1-L4 retain every protected element (code, numbers, negations) of 22 project documents,
+    with median o200k token reductions above 2% (L2), 3% (L3), 3% (L4), while random word dropping at the same budget breaks
+    most documents.
+  h0: Thresholds not exceeded or any protected element lost; reported as not supported.
+  preregistered_on: 2026-12-21
+findings:
+- id: F-052
+  kind: positive
+  statement: Rule-based compaction up to L3 reduces the tokens of 22 project documents by a median 3.9% (95% CI 3.5-4.2, o200k_base)
+    with 0 losses of code strings, numbers or negation/modality words (0/22 failures, upper bound 12.7%); L2 alone gives 1.5%;
+    L4 adds nothing because filler words are rare.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-053
+  kind: negative
+  statement: Unconstrained random word dropping at the same word budget broke at least one protected element in 215 of 220
+    runs while saving no more tokens (4.4% vs 3.9%).
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-21'
+    N: 1.0
+    E: 2.0
+    R: 4.0
+    trl: 3
+    A: 2.5
+    C: 3.0
+    justification:
+      N: Whitespace/article removal and phrase dictionaries are well known; LLMLingua covers model-based compression; only
+        the protected-element framing is new. One web query, abstract-level.
+      E: '22 documents from one corpus; the design is deterministic, so there are no seeds. Confirmed: compaction up to L3 kept every protected element (0 of 22 failures, one-sided 95% upper bound 12.7%) with a median o200k token cut of 3.9% (CI 3.5-4.2), above the 3% threshold; random word dropping at the same budget broke a protected element in 215 of 220 runs. Tight intervals but few documents, proxy tokenizers and no behavioural test of instruction following give 2.'
+      R: CPU only, pinned uv.lock, corpus included in the folder, runs in seconds.
+      T: 'TRL 3: experimental proof of concept.'
+      A: Directly usable on instruction files, but the gain is about 4%.
+      C: Token cost of agent context is a current concern.
+    search_queries:
+    - prompt compression LLMLingua system prompt instructions file CLAUDE.md token reduction fidelity
+  last_commit:
+    date: '2026-12-22'
+    N: 1.0
+    E: 2.0
+    R: 4.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: Whitespace/article removal and phrase dictionaries are well known; LLMLingua covers model-based compression; only
+        the protected-element framing is new. One web query, abstract-level.
+      E: 22 documents, deterministic, tight CIs, but one corpus, proxy tokenizers, no behavioural test.
+      R: CPU only, pinned uv.lock, corpus included in the folder, runs in seconds.
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Rescored 2026-12-22: A re-applied from the rubric (1 = gain only in a toy setting; 3 = >= 10% gain on a standard
+        benchmark). Value at conclusion was 2.5 (Directly usable on instruction files, but the gain is about 4%.)'
+      C: Token cost of agent context is a current concern.
+    search_queries:
+    - prompt compression LLMLingua system prompt instructions file CLAUDE.md token reduction fidelity
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- rule-based text compaction
+- prompt compression
+- tokenizer-based cost measurement
+- negative results
+- reproducibility
+abstract: Memory and instruction files are re-sent on every turn of a coding agent. We measure how far deterministic, rule-based
+  compaction can shrink 22 specification-like Markdown documents without altering any protected element. A cumulative pipeline
+  of whitespace normalisation, emphasis removal, article dropping with a phrase dictionary and filler removal cuts a median
+  3.9% of tokens (95% CI 3.5-4.2%) and loses no code string, number or negation word in any document, while random word dropping
+  at the same budget breaks at least one protected element in 215 of 220 runs without saving more. Savings are small because
+  the documents are already terse; larger savings need model-based rewriting, whose safety is a separate question.

@@ -1,0 +1,1 @@
+{"start": "2026-12-21T17:59:51.440390+00:00", "cpu": "x86_64", "git_hash": "e24dd25", "git_dirty": true, "stage": "final", "docs": 22, "rows": 330, "duration_s": 1.08, "encodings": ["cl100k_base", "o200k_base"], "end": "2026-12-21T17:59:52.515792+00:00"}

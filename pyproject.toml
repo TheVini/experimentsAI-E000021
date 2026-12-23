@@ -1,0 +1,14 @@
+[project]
+name = "e021-memory-file-compaction"
+version = "0.1.0"
+description = "ExperimentsAI E000021: deterministic compaction of memory files vs token cost and protected-element retention"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tiktoken",
+    "numpy",
+    "scipy",
+    "pyyaml",
+]
+
+[tool.uv]
+package = false
