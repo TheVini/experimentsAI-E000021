@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25573001"
 version: "1.0.0"
 date-released: "2026-12-21"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000021"
-doi: "10.5281/zenodo.25573001"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000021"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "Memory and instruction files are re-sent on every turn of a coding agent. We measure how far deterministic, rule-based compaction can shrink 22 specification-like Markdown documents without altering any protected element. A cumulative pipeline of whitespace normalisation, emphasis removal, article dropping with a phrase dictionary and filler removal cuts a median 3.9% of tokens (95% CI 3.5-4.2%) and loses no code string, number or negation word in any document, while random word dropping at the same budget breaks at least one protected element in 215 of 220 runs without saving more. Savings are small because the documents are already terse; larger savings need model-based rewriting, whose safety is a separate question."
 keywords:
   - "rule-based text compaction"
